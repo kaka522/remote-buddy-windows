@@ -20,6 +20,7 @@ public static class UnlockTyper
     private const ushort VK_RETURN = 0x0D;
 
     public static int ExitOk = 0;
+    public static int ExitNotLocked = 2;
     public static int ExitNoPassword = 3;
     public static int ExitNoDesktop = 4;
     public static int ExitDesktopSwitch = 5;
@@ -28,6 +29,13 @@ public static class UnlockTyper
     /// <summary>同步执行一次"切到安全桌面 + 输入密码 + 回车"。</summary>
     public static int Run(Action<int>? charDelay = null)
     {
+        // 双保险：即使被单独执行，也只在真正锁屏时才输入密码
+        if (!WorkstationLockState.IsLocked())
+        {
+            AppLogger.Warn("Unlock typer refused: session is not locked.", "UnlockTyper");
+            return ExitNotLocked;
+        }
+
         string? password = UnlockSecretStore.Read();
         if (string.IsNullOrEmpty(password))
         {
