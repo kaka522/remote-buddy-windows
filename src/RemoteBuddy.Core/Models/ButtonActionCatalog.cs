@@ -68,6 +68,7 @@ public enum ButtonAction
     VolumeUp = 65,
     VolumeDown = 66,
     VolumeMute = 67,
+    UnlockComputer = 68,
 
     // Common phrases
     OpenCommonPhrases = 80,
@@ -457,7 +458,8 @@ public static class ButtonActionCatalog
                 ButtonAction.DesktopRight or ButtonAction.LockScreen or ButtonAction.Screenshot or
                 ButtonAction.FocusInput or ButtonAction.ContextMenu or ButtonAction.ToggleVoice or
                 ButtonAction.PlayPause or ButtonAction.PreviousTrack or ButtonAction.NextTrack or
-                ButtonAction.VolumeUp or ButtonAction.VolumeDown or ButtonAction.VolumeMute => ButtonActionCategory.SystemAndMedia,
+                ButtonAction.VolumeUp or ButtonAction.VolumeDown or ButtonAction.VolumeMute or
+                ButtonAction.UnlockComputer => ButtonActionCategory.SystemAndMedia,
             ButtonAction.OpenCommonPhrases or ButtonAction.TextSnippet => ButtonActionCategory.CommonPhrases,
             ButtonAction.CustomShortcut or ButtonAction.TemporaryVoiceShortcut or ButtonAction.OpenUrl or ButtonAction.RepeatSingleClick => ButtonActionCategory.Custom,
             _ => ButtonActionCategory.BasicKeys
@@ -524,6 +526,7 @@ public static class ButtonActionCatalog
         ButtonAction.VolumeUp => AppLocalization.Get("Action_VolumeUp"),
         ButtonAction.VolumeDown => AppLocalization.Get("Action_VolumeDown"),
         ButtonAction.VolumeMute => AppLocalization.Get("Action_VolumeMute"),
+        ButtonAction.UnlockComputer => AppLocalization.Get("Action_UnlockComputer"),
         ButtonAction.OpenCommonPhrases => AppLocalization.Get("Action_OpenCommonPhrases"),
         ButtonAction.TextSnippet => AppLocalization.Get("Action_TextSnippet"),
         ButtonAction.OpenRemoteBuddy => AppLocalization.Get("Action_OpenRemoteBuddy"),

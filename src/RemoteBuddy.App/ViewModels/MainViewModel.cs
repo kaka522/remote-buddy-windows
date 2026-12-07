@@ -15,6 +15,7 @@ using RemoteBuddy.Core.Protocols;
 using RemoteBuddy.Core.Remotes;
 using RemoteBuddy.Platform.Windows.Bluetooth;
 using RemoteBuddy.Platform.Windows.Input;
+using RemoteBuddy.Platform.Windows.Security;
 
 namespace RemoteBuddy.App.ViewModels;
 
@@ -2847,6 +2848,22 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
             case ButtonAction.LockScreen:
                 LogDispatch("lock screen", NativeInputSender.TryLockWorkStation());
+                break;
+
+            case ButtonAction.UnlockComputer:
+                var unlockResult = LockScreenUnlockService.TryUnlock(out string unlockDetail);
+                switch (unlockResult)
+                {
+                    case UnlockAttemptResult.NotLocked:
+                        ActionFeedbackCenter.RecordFailure(feedbackActionId, feedbackActionName, AppLocalization.Get("Feedback_Unlock_NotLocked"));
+                        break;
+                    case UnlockAttemptResult.NoPassword:
+                        ActionFeedbackCenter.RecordFailure(feedbackActionId, feedbackActionName, AppLocalization.Get("Feedback_Unlock_NoPassword"));
+                        break;
+                    default:
+                        LogDispatch("unlock computer", unlockResult == UnlockAttemptResult.Dispatched, $", detail={unlockDetail}");
+                        break;
+                }
                 break;
 
             case ButtonAction.MinimizeWindow:

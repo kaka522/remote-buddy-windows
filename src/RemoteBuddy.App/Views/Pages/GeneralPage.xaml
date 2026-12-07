@@ -191,6 +191,27 @@
                 </StackPanel>
             </Border>
 
+            <!-- Card 3.5: Lock-screen auto unlock -->
+            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="{resources:Loc General_Unlock_Title}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6"/>
+                    <TextBlock Text="{resources:Loc General_Unlock_Desc}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+
+                    <DockPanel Margin="0,0,0,10">
+                        <Button x:Name="SaveUnlockPasswordButton" DockPanel.Dock="Right" Content="{resources:Loc General_Unlock_Save}"
+                                Padding="14,5" FontSize="12" Margin="8,0,0,0" Click="OnSaveUnlockPasswordClick"/>
+                        <Button x:Name="ClearUnlockPasswordButton" DockPanel.Dock="Right" Content="{resources:Loc General_Unlock_Clear}"
+                                Padding="14,5" FontSize="12" Margin="8,0,0,0" Click="OnClearUnlockPasswordClick"/>
+                        <PasswordBox x:Name="UnlockPasswordBox" VerticalContentAlignment="Center" Padding="8,5"
+                                     AutomationProperties.Name="{resources:Loc General_Unlock_Placeholder}"/>
+                    </DockPanel>
+
+                    <TextBlock x:Name="UnlockPasswordStatus" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                    <TextBlock Text="{resources:Loc General_Unlock_Warning}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
             <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}"
                     BorderThickness="1" CornerRadius="8" Padding="20">
                 <StackPanel>

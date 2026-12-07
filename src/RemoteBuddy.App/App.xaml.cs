@@ -39,6 +39,14 @@ public partial class App : Application
 
     private void OnStartup(object sender, StartupEventArgs e)
     {
+        // 锁屏解锁辅助进程：不进 UI，直接切到 Winlogon 桌面输入密码后退出。
+        if (e.Args.Length == 1 && string.Equals(e.Args[0], "--unlock-typer", StringComparison.OrdinalIgnoreCase))
+        {
+            int exitCode = RemoteBuddy.Platform.Windows.Security.UnlockTyper.Run();
+            Shutdown(exitCode);
+            return;
+        }
+
         if (e.Args is ["--release-smoke-test"])
         {
             // Keep this resource-only check from creating a real user profile
